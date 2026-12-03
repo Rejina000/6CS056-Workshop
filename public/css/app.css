@@ -144,3 +144,20 @@ th, td {
     padding: 8px;
     box-sizing: border-box;
 }
+/* Student search input */
+.student-search {
+    margin-bottom: 20px;
+}
+
+.student-search label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.student-search input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 8px;
+    box-sizing: border-box;
+}

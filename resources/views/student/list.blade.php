@@ -14,7 +14,7 @@
     <br><br>
 
     <!-- Student Search -->
-    <div class="form-group">
+    <div class="form-group student-search">
         <label for="student-search">Search Students</label>
         <input
             type="search"
