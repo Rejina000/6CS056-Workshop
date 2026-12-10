@@ -5,23 +5,34 @@
 
 @section('content')
 
-    <h2>Edit Student</h2>
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-900">Edit Student</h2>
+        <p class="text-gray-500 mt-1">Update the student's information below.</p>
+    </div>
 
-    <form method="POST" action="{{ route('students.update', $student) }}">
-        @csrf
-        @method('PUT')
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
 
-        @include('student._form')
+        <form method="POST" action="{{ route('students.update', $student) }}">
+            @csrf
+            @method('PUT')
 
-        <br>
+            @include('student._form')
 
-        <button type="submit" class="btn">Update Student</button>
-    </form>
+            <div class="mt-6 flex flex-wrap gap-3">
 
-    <br>
+                <button type="submit"
+                    class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer">
+                    Update Student
+                </button>
 
-    <a href="{{ route('students.index') }}" class="btn">
-        Back to Students
-    </a>
+                <a href="{{ route('students.index') }}"
+                   class="inline-block bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition">
+                    Back to Students
+                </a>
+
+            </div>
+        </form>
+
+    </div>
 
 @endsection

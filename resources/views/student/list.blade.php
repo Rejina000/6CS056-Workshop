@@ -5,49 +5,60 @@
 
 @section('content')
 
-    <h2>Student List</h2>
+    <!-- Page Heading -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <h2 class="text-3xl font-bold text-gray-900">Student List</h2>
 
-    <a href="{{ route('students.create') }}" class="btn">
-        + Create New Student
-    </a>
-
-    <br><br>
+        <a href="{{ route('students.create') }}"
+           class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition text-center">
+            + Create New Student
+        </a>
+    </div>
 
     <!-- Student Search -->
-    <div class="form-group student-search">
-        <label for="student-search">Search Students</label>
+    <div class="mb-6">
+        <label for="student-search" class="block text-sm font-medium text-gray-700 mb-2">
+            Search Students
+        </label>
+
         <input
             type="search"
             id="student-search"
             placeholder="Search by student name..."
+            class="w-full sm:max-w-md border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
     </div>
 
-    <br>
-
     <!-- Student Table -->
-    <table border="1" cellpadding="8" cellspacing="0">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left text-gray-700">
 
-        <tbody id="student-results">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+                <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
+                    <tr>
+                        <th class="px-6 py-4">ID</th>
+                        <th class="px-6 py-4">Name</th>
+                        <th class="px-6 py-4">Email</th>
+                        <th class="px-6 py-4">Phone</th>
+                        <th class="px-6 py-4">Actions</th>
+                    </tr>
+                </thead>
 
-    <br>
+                <tbody id="student-results" class="divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="5" class="px-6 py-6 text-center text-gray-500">
+                            Loading students...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </div>
 
     <!-- Pagination -->
-    <div id="pagination"></div>
+    <div id="pagination" class="mt-6 flex flex-wrap items-center gap-3"></div>
+
 
     <!-- JavaScript -->
     <script>
@@ -61,22 +72,18 @@
         // Load student data from the server
         async function loadStudents(search = '', page = 1) {
 
-            // Abort previous request
             if (studentController) {
                 studentController.abort();
             }
 
-            // Create a new AbortController
             studentController = new AbortController();
 
-            // Build URL parameters
             const params = new URLSearchParams({
                 search: search,
                 page: page
             });
 
             try {
-                // Send Fetch request
                 const response = await fetch(
                     `{{ route('students.data') }}?${params}`,
                     {
@@ -84,25 +91,22 @@
                     }
                 );
 
-                // Check response status
                 if (!response.ok) {
                     throw new Error('Failed to load students');
                 }
 
-                // Convert response into JSON
                 const data = await response.json();
 
                 // Display students
                 studentResults.innerHTML = data.students.length
                     ? data.students.map(student => buildStudentRow(student)).join('')
-                    : '<tr><td colspan="5">No students found.</td></tr>';
+                    : '<tr><td colspan="5" class="px-6 py-6 text-center text-gray-500">No students found.</td></tr>';
 
-                // Display pagination buttons
+                // Display pagination
                 buildPagination(data, search);
 
             } catch (error) {
 
-                // Ignore cancelled requests
                 if (error.name === 'AbortError') {
                     return;
                 }
@@ -110,7 +114,7 @@
                 console.error('Student loading error:', error);
 
                 studentResults.innerHTML =
-                    '<tr><td colspan="5">Something went wrong. Please try again.</td></tr>';
+                    '<tr><td colspan="5" class="px-6 py-6 text-center text-red-600">Something went wrong. Please try again.</td></tr>';
 
                 pagination.innerHTML = '';
             }
@@ -120,16 +124,26 @@
         function buildStudentRow(student) {
 
             return `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a> |
-                        <a href="/students/${student.id}/edit">Edit</a> |
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">${student.id}</td>
+                    <td class="px-6 py-4 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="px-6 py-4">${escapeHtml(student.email)}</td>
+                    <td class="px-6 py-4">${escapeHtml(student.phone)}</td>
+
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <a href="/students/${student.id}"
+                           class="text-blue-600 hover:text-blue-800 font-medium">
+                            View
+                        </a>
+                        |
+                        <a href="/students/${student.id}/edit"
+                           class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            Edit
+                        </a>
+                        |
+
                         <form action="/students/${student.id}" method="POST"
-                            class="inline-form"
+                            class="inline"
                             onsubmit="return confirm('Are you sure you want to delete this student?')">
 
                             <input type="hidden" name="_token"
@@ -137,7 +151,10 @@
 
                             <input type="hidden" name="_method" value="DELETE">
 
-                            <button type="submit" class="btn">Delete</button>
+                            <button type="submit"
+                                class="text-red-600 hover:text-red-800 font-medium cursor-pointer">
+                                Delete
+                            </button>
                         </form>
                     </td>
                 </tr>
@@ -165,7 +182,8 @@
                 const previousButton = document.createElement('button');
 
                 previousButton.textContent = 'Previous';
-                previousButton.className = 'btn';
+                previousButton.className =
+                    'bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition cursor-pointer';
 
                 previousButton.addEventListener('click', () => {
                     loadStudents(search, data.current_page - 1);
@@ -174,10 +192,13 @@
                 pagination.appendChild(previousButton);
             }
 
-            // Show current page
+            // Current page information
             const pageInfo = document.createElement('span');
+
             pageInfo.textContent =
-                ` Page ${data.current_page} of ${data.last_page} `;
+                `Page ${data.current_page} of ${data.last_page}`;
+
+            pageInfo.className = 'text-sm text-gray-600';
 
             pagination.appendChild(pageInfo);
 
@@ -186,7 +207,8 @@
                 const nextButton = document.createElement('button');
 
                 nextButton.textContent = 'Next';
-                nextButton.className = 'btn';
+                nextButton.className =
+                    'bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer';
 
                 nextButton.addEventListener('click', () => {
                     loadStudents(search, data.current_page + 1);

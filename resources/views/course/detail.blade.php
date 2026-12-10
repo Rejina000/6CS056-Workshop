@@ -17,16 +17,18 @@
 
     <br>
 
-    <div style="display: flex; gap: 10px;">
+    <div class="flex flex-wrap gap-3">
 
-        <a href="{{ route('courses.edit', $course) }}" class="btn">
-            Edit Course
-        </a>
+    <a href="{{ route('courses.edit', $course) }}"
+       class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition">
+        Edit Course
+    </a>
 
-        <a href="{{ route('courses.index') }}" class="btn">
-            Back to Courses
-        </a>
+    <a href="{{ route('courses.index') }}"
+       class="inline-block bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition">
+        Back to Courses
+    </a>
 
-    </div>
+</div>
 
 @endsection
