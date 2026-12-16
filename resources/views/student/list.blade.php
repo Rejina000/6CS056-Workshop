@@ -7,17 +7,20 @@
 
     <!-- Page Heading -->
     <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <h2 class="text-3xl font-bold text-gray-900">Student List</h2>
+        <h2 class="text-3xl font-bold text-gray-900">
+            Student List
+        </h2>
 
         <a href="{{ route('students.create') }}"
-           class="inline-block bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition text-center">
+           class="inline-flex items-center justify-center bg-blue-600 text-white font-semibold px-5 py-3 rounded-lg shadow-md border border-blue-700 hover:bg-blue-800 hover:shadow-lg transition duration-200">
             + Create New Student
         </a>
     </div>
 
     <!-- Student Search -->
     <div class="mb-6">
-        <label for="student-search" class="block text-sm font-medium text-gray-700 mb-2">
+        <label for="student-search"
+               class="block text-sm font-medium text-gray-700 mb-2">
             Search Students
         </label>
 
@@ -25,14 +28,16 @@
             type="search"
             id="student-search"
             placeholder="Search by student name..."
-            class="w-full sm:max-w-md border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            class="w-full sm:max-w-md border border-gray-300 rounded-md px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
         >
     </div>
 
     <!-- Student Table -->
     <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+
+        <!-- Horizontal scrolling for mobile -->
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-gray-700">
+            <table class="w-full min-w-[760px] text-sm text-left text-gray-700">
 
                 <thead class="bg-gray-100 text-gray-700 uppercase text-xs">
                     <tr>
@@ -62,6 +67,7 @@
 
     <!-- JavaScript -->
     <script>
+
         const searchInput = document.querySelector('#student-search');
         const studentResults = document.querySelector('#student-results');
         const pagination = document.querySelector('#pagination');
@@ -120,49 +126,70 @@
             }
         }
 
+
         // Build a student table row
         function buildStudentRow(student) {
 
             return `
                 <tr class="hover:bg-gray-50">
-                    <td class="px-6 py-4">${student.id}</td>
-                    <td class="px-6 py-4 font-medium text-gray-900">${escapeHtml(student.name)}</td>
-                    <td class="px-6 py-4">${escapeHtml(student.email)}</td>
-                    <td class="px-6 py-4">${escapeHtml(student.phone)}</td>
+
+                    <td class="px-6 py-4">
+                        ${student.id}
+                    </td>
+
+                    <td class="px-6 py-4 font-medium text-gray-900">
+                        ${escapeHtml(student.name)}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        ${escapeHtml(student.email)}
+                    </td>
+
+                    <td class="px-6 py-4">
+                        ${escapeHtml(student.phone)}
+                    </td>
 
                     <td class="px-6 py-4 whitespace-nowrap">
-                        <a href="/students/${student.id}"
-                           class="text-blue-600 hover:text-blue-800 font-medium">
-                            View
-                        </a>
-                        |
-                        <a href="/students/${student.id}/edit"
-                           class="text-indigo-600 hover:text-indigo-800 font-medium">
-                            Edit
-                        </a>
-                        |
+                        <div class="flex items-center gap-2">
 
-                        <form action="/students/${student.id}" method="POST"
-                            class="inline"
-                            onsubmit="return confirm('Are you sure you want to delete this student?')">
+                            <a href="/students/${student.id}"
+                               class="inline-flex items-center bg-blue-600 text-white px-3 py-2 rounded-md hover:bg-blue-700 transition font-medium">
+                                View
+                            </a>
 
-                            <input type="hidden" name="_token"
-                                value="{{ csrf_token() }}">
+                            <a href="/students/${student.id}/edit"
+                               class="inline-flex items-center bg-amber-500 text-white px-3 py-2 rounded-md hover:bg-amber-600 transition font-medium">
+                                Edit
+                            </a>
 
-                            <input type="hidden" name="_method" value="DELETE">
+                            <form action="/students/${student.id}" method="POST"
+                                  class="inline"
+                                  onsubmit="return confirm('Are you sure you want to delete this student?')">
 
-                            <button type="submit"
-                                class="text-red-600 hover:text-red-800 font-medium cursor-pointer">
-                                Delete
-                            </button>
-                        </form>
+                                <input type="hidden" name="_token"
+                                       value="{{ csrf_token() }}">
+
+                                <input type="hidden" name="_method"
+                                       value="DELETE">
+
+                                <button type="submit"
+                                        class="bg-red-600 text-white px-3 py-2 rounded-md hover:bg-red-700 transition font-medium cursor-pointer">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
                     </td>
+
                 </tr>
             `;
         }
 
+
         // Escape text before inserting it into HTML
         function escapeHtml(value) {
+
             return String(value ?? '').replace(/[&<>"']/g, character => ({
                 '&': '&amp;',
                 '<': '&lt;',
@@ -170,7 +197,9 @@
                 '"': '&quot;',
                 "'": '&#039;'
             })[character]);
+
         }
+
 
         // Build pagination buttons
         function buildPagination(data, search) {
@@ -179,9 +208,11 @@
 
             // Previous button
             if (data.current_page > 1) {
+
                 const previousButton = document.createElement('button');
 
                 previousButton.textContent = 'Previous';
+
                 previousButton.className =
                     'bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 transition cursor-pointer';
 
@@ -191,6 +222,7 @@
 
                 pagination.appendChild(previousButton);
             }
+
 
             // Current page information
             const pageInfo = document.createElement('span');
@@ -202,11 +234,14 @@
 
             pagination.appendChild(pageInfo);
 
+
             // Next button
             if (data.current_page < data.last_page) {
+
                 const nextButton = document.createElement('button');
 
                 nextButton.textContent = 'Next';
+
                 nextButton.className =
                     'bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition cursor-pointer';
 
@@ -216,7 +251,9 @@
 
                 pagination.appendChild(nextButton);
             }
+
         }
+
 
         // Search with debounce
         searchInput.addEventListener('input', function() {
@@ -228,6 +265,7 @@
             }, 500);
 
         });
+
 
         // Load students when the page opens
         loadStudents();
